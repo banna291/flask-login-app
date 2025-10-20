@@ -1,5 +1,11 @@
 from flask import Flask, render_template, request, redirect, url_for, flash, session
 import sqlite3, os
+from flask_cors import CORS
+
+# after creating app:
+app = Flask(__name__, template_folder="../frontend")
+CORS(app)   # allow all origins during development (adjust for production)
+
 
 # Point Flask to the frontend folder for templates
 app = Flask(__name__, template_folder="../frontend")
